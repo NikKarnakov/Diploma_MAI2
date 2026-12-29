@@ -1,0 +1,14 @@
+{
+  "demo": {
+    "successful_runs": 3,
+    "failed_runs": 0,
+    "median_elapsed_ms": 0.09,
+    "median_calls": 0
+  },
+  "verified": {
+    "successful_runs": 3,
+    "failed_runs": 0,
+    "median_elapsed_ms": 0.25,
+    "median_calls": 0
+  }
+}

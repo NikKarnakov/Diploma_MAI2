@@ -1,0 +1,7 @@
+﻿mode,run,model,signals,calls,elapsed_ms,capacity_verified,manual_review,rejected,model_review_flags,excess_before,excess_after,invalid_responses,protocol_fallbacks,selected_calendar_violations,selected_calendar_unknown,selected_delegations,rounds,messages,changed_actions,calendar_blocked,capacity_blocked,agreements,policy_arbitrations,manual_cases,initial_excess_after,error
+verified,1,,5,0,0.61,1,4,0,0,6,0,0,0,1,0,1,,,,,,,,,,
+verified,2,,5,0,0.31,1,4,0,0,6,0,0,0,1,0,1,,,,,,,,,,
+verified,3,,5,0,0.19,1,4,0,0,6,0,0,0,1,0,1,,,,,,,,,,
+coordinated,1,,5,0,1.27,1,4,0,0,6,0,0,0,0,0,1,2,9,1,1,0,1,0,0,0,
+coordinated,2,,5,0,1.37,1,4,0,0,6,0,0,0,0,0,1,2,9,1,1,0,1,0,0,0,
+coordinated,3,,5,0,1.17,1,4,0,0,6,0,0,0,0,0,1,2,9,1,1,0,1,0,0,0,

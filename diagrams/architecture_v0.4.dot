@@ -1,0 +1,31 @@
+digraph Architecture {
+ graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.42, ranksep=0.55, fontname="DejaVu Sans", label="MVP 0.4: избирательное применение QLoRA", labelloc=t, fontsize=22];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#9FB4BD", fillcolor="#F1F6F7", margin="0.14,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#53727D", arrowsize=0.7];
+ input [label="Портфель / веб-интерфейс\nФиксированный срез JSON"];
+ coordinator [label="Координатор\nПроверка данных, выявление сигналов"];
+ choice [label="Первичный выбор действий\nСроки • ресурсы • набор"];
+ verify [label="Формальные ограничения\nКалендарь + часы + лимиты"];
+ negotiation [label="Контур согласования\nдо 2 раундов",fillcolor="#E1F2F1",color="#29877E"];
+ schedule [label="Агент сроков\nFEEDBACK"];
+ resources [label="Агент ресурсов\nRESPONSE"];
+ review [label="Итоговый рецензент"];
+ report [label="JSON-отчёт и гипотетический сценарий\nУтверждение руководителем"];
+ router [label="Маршрутизатор весов\nОдин локальный runtime HF/PEFT",fillcolor="#E0EDF5",color="#4B7593"];
+ base [label="Qwen2.5-3B-Instruct\nNF4, BF16 · фиксированная ревизия",fillcolor="#E0EDF5",color="#4B7593"];
+ lora [label="Обученный LoRA-адаптер\nТолько фазы согласования\nи только в режиме QLoRA",fillcolor="#D9F0DC",color="#38854A"];
+ input -> coordinator -> choice -> negotiation;
+ verify -> negotiation [label="условия"];
+ negotiation -> schedule; schedule -> resources [label="замечание"];
+ resources -> negotiation [label="ответ",constraint=false];
+ negotiation -> review -> report;
+ choice -> router [label="без адаптера",style=dashed];
+ review -> router [label="без адаптера",style=dashed];
+ schedule -> router [label="по режиму",style=dashed];
+ resources -> router [label="по режиму",style=dashed];
+ router -> base;
+ lora -> base [label="подключение",color="#38854A",style=dashed];
+ {rank=same; choice; verify}
+ {rank=same; schedule; resources}
+ {rank=same; base; lora}
+}

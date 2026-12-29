@@ -1,0 +1,12 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.33,ranksep=.55,fontname="DejaVu Sans",fontsize=18,label="Гипотетический сценарий делегирования T4",labelloc=t];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#547381",fillcolor="#E9F1F4",margin=".16,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#526D7C",arrowsize=.8];
+ r1 [label="R1 до: 26 / 20 ч\nПерегрузка 6 ч",fillcolor="#FCE8E8",color="#B96A6A"];
+ r4 [label="R4 до: 0 / 8 ч\nСвободно 8 ч",fillcolor="#FFF4D8",color="#B2934A"];
+ action [label="T4 · проект P2\nДелегировать 6 ч от R1 к R4\nРазрешено входными данными\nПроект и срок неизменны",fillcolor="#CFE9ED",color="#2E8190"];
+ a1 [label="R1 после: 20 / 20 ч\nПерегрузка 0 ч",fillcolor="#E1F2E8",color="#47866D"];
+ a4 [label="R4 после: 6 / 8 ч\nОстаток 2 ч",fillcolor="#E1F2E8",color="#47866D"];
+ {rank=same;r1;r4} {rank=same;a1;a4}
+ r1->action; r4->action; action->a1;action->a4;
+}

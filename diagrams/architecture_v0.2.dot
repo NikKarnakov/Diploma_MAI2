@@ -1,0 +1,23 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.32,ranksep=.42,fontname="DejaVu Sans",fontsize=19,label="MVP 0.2 — архитектура проверяемых рекомендаций",labelloc=t];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#547381",fillcolor="#E9F1F4",margin=".16,.10"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#526D7C",arrowsize=.7];
+ user [label="Руководитель портфеля\nЛокальный веб-интерфейс",fillcolor="#E1F2E8",color="#47866D"];
+ input [label="JSON-срез портфеля\nЗадачи, ресурсы, разрешённое делегирование",shape=cylinder,fillcolor="#FFF4D8",color="#B2934A"];
+ coord [label="Координатор\nВалидация входа и управление вызовами",fillcolor="#CFE9ED",color="#2E8190"];
+ detectors [label="Детерминированные детекторы\nСроки • нагрузка • набор участников"];
+ planner [label="Генератор допустимых вариантов\nСтруктурированные параметры и факты"];
+ a [label="Агент сроков"]; b [label="Агент ресурсов"]; c [label="Агент набора"];
+ {rank=same;a;b;c}
+ model [label="Ollama / Qwen2.5 3B\nВыбор и обоснование в режиме LLM",fillcolor="#F2E8FA",color="#916EB1"];
+ verify [label="Детерминированный верификатор\nОбщий реестр часов, допустимость, эффект",fillcolor="#CFE9ED",color="#2E8190"];
+ review [label="LLM-рецензент\nМежролевая проверка текста, консультативно",fillcolor="#F2E8FA",color="#916EB1"];
+ report [label="Отчёт руководителю\nСигналы, план до/после, проверки, журнал",fillcolor="#E1F2E8",color="#47866D"];
+ user->coord [label="HTTP API"]; input->coord; coord->detectors->planner;
+ planner->a;planner->b;planner->c;
+ a->verify;b->verify;c->verify;
+ a->model [dir=both,style=dashed,constraint=false];b->model [dir=both,style=dashed,constraint=false];c->model [dir=both,style=dashed,constraint=false];
+ {rank=same; a;b;c;model}
+ verify->review [label="режим LLM",style=dashed]; verify->report [label="режим правил"]; review->report [label="флаги"];
+ model->review [style=dashed,label="та же модель",constraint=false]; report->user [style=dotted,constraint=false];
+}

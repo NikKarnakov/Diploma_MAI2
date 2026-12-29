@@ -1,0 +1,413 @@
+{
+  "version": "0.2.1",
+  "as_of": "2026-03-16",
+  "mode": "verified",
+  "model": null,
+  "summary": {
+    "projects": 3,
+    "tasks": 8,
+    "signals": 5,
+    "high": 2,
+    "cross_project": 1
+  },
+  "projects": [
+    {
+      "id": "P1",
+      "name": "Студенческий хакатон",
+      "event_date": "2026-03-28",
+      "tasks": 3,
+      "done": 0,
+      "registered": 65,
+      "target": 120,
+      "signal_count": 4,
+      "status": "high"
+    },
+    {
+      "id": "P2",
+      "name": "Межвузовский кейс-чемпионат",
+      "event_date": "2026-04-04",
+      "tasks": 3,
+      "done": 1,
+      "registered": 48,
+      "target": 80,
+      "signal_count": 2,
+      "status": "high"
+    },
+    {
+      "id": "P3",
+      "name": "Интенсив проектного обучения",
+      "event_date": "2026-04-11",
+      "tasks": 2,
+      "done": 0,
+      "registered": 32,
+      "target": 40,
+      "signal_count": 0,
+      "status": "clear"
+    }
+  ],
+  "loads": [
+    {
+      "resource_id": "R1",
+      "name": "Координатор площадок",
+      "hours": 26,
+      "capacity": 20,
+      "excess_hours": 6,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T1",
+          "hours": 12
+        },
+        {
+          "project_id": "P2",
+          "task_id": "T4",
+          "hours": 14
+        }
+      ]
+    },
+    {
+      "resource_id": "R2",
+      "name": "Менеджер коммуникаций",
+      "hours": 23,
+      "capacity": 24,
+      "excess_hours": 0,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T2",
+          "hours": 10
+        },
+        {
+          "project_id": "P2",
+          "task_id": "T5",
+          "hours": 8
+        },
+        {
+          "project_id": "P3",
+          "task_id": "T8",
+          "hours": 5
+        }
+      ]
+    },
+    {
+      "resource_id": "R3",
+      "name": "Методист",
+      "hours": 15,
+      "capacity": 16,
+      "excess_hours": 0,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T3",
+          "hours": 6
+        },
+        {
+          "project_id": "P3",
+          "task_id": "T7",
+          "hours": 9
+        }
+      ]
+    },
+    {
+      "resource_id": "R4",
+      "name": "Резервный координатор площадок",
+      "hours": 0,
+      "capacity": 8,
+      "excess_hours": 0,
+      "tasks": []
+    }
+  ],
+  "issues": [
+    {
+      "id": "R-OVER-R1",
+      "agent": "resources",
+      "priority": "high",
+      "project_ids": [
+        "P1",
+        "P2"
+      ],
+      "evidence": {
+        "resource_id": "R1",
+        "name": "Координатор площадок",
+        "hours": 26,
+        "capacity": 20,
+        "excess_hours": 6,
+        "tasks": [
+          {
+            "project_id": "P1",
+            "task_id": "T1",
+            "hours": 12
+          },
+          {
+            "project_id": "P2",
+            "task_id": "T4",
+            "hours": 14
+          }
+        ]
+      },
+      "title": "Перегрузка: Координатор площадок (+6 ч)",
+      "action": "Предложить делегирование 6 ч задачи T4 «Согласовать аудитории» ресурсу R4 вместо R1, сохранив задачу в проекте P2. Подтвердить согласие и готовность сотрудника.",
+      "selected_option": {
+        "option_id": "R-OVER-R1:D:T4:R4",
+        "kind": "delegate_hours",
+        "project_id": "P2",
+        "task_id": "T4",
+        "task_name": "Согласовать аудитории",
+        "from_resource": "R1",
+        "to_resource": "R4",
+        "hours": 6,
+        "recipient_load": 0,
+        "recipient_capacity": 8,
+        "source_excess_after": 0,
+        "task_due": "2026-03-19"
+      },
+      "proposed_option_id": "R-OVER-R1:D:T4:R4",
+      "verification": {
+        "status": "capacity_verified",
+        "checks": [
+          "Разрешение делегирования задано во входных данных.",
+          "Общий объём трудозатрат сохранён.",
+          "Лимит получателя не превышен.",
+          "Проект и срок задачи не изменены."
+        ],
+        "effect": {
+          "task_id": "T4",
+          "project_id": "P2",
+          "hours": 6,
+          "source": "R1",
+          "source_before": 26,
+          "source_after": 20,
+          "source_capacity": 20,
+          "target": "R4",
+          "target_before": 0,
+          "target_after": 6,
+          "target_capacity": 8,
+          "excess_before": 6,
+          "excess_after": 0
+        }
+      },
+      "fallback": false,
+      "action_origin": "verified_rule",
+      "rationale": "Выбор первого варианта в порядке заранее заданного правила."
+    },
+    {
+      "id": "S-OVER-T1",
+      "agent": "schedule",
+      "priority": "high",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "task_id": "T1",
+        "due": "2026-03-13",
+        "as_of": "2026-03-16",
+        "status": "in_progress",
+        "days_to_due": -3
+      },
+      "title": "Просрочка: Подтвердить площадку (3 дн.)",
+      "action": "Уточнить блокирующие причины задачи T1 «Подтвердить площадку», подтвердить исполнителя R1 и согласовать восстановительный план; срок не менять без решения руководителя.",
+      "selected_option": {
+        "option_id": "S-OVER-T1:recover_delay",
+        "kind": "recover_delay",
+        "task_id": "T1"
+      },
+      "proposed_option_id": "S-OVER-T1:recover_delay",
+      "verification": {
+        "status": "manual_review",
+        "checks": [
+          "Действие относится к выявленному сигналу.",
+          "Эффект количественно не установлен; требуются решение и проверка руководителя."
+        ]
+      },
+      "fallback": false,
+      "action_origin": "verified_rule",
+      "rationale": "Выбор первого варианта в порядке заранее заданного правила."
+    },
+    {
+      "id": "N-LOW-P1",
+      "agent": "registration",
+      "priority": "medium",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "registered": 65,
+        "target": 120,
+        "share_percent": 54.17,
+        "days_to_event": 12,
+        "threshold_percent": 70
+      },
+      "title": "Недобор участников: Студенческий хакатон (54% цели)",
+      "action": "Для проекта P1 проверить действующие каналы информирования и согласовать дополнительные активности; до полной цели не хватает 55 регистраций.",
+      "selected_option": {
+        "option_id": "N-LOW-P1:review_outreach",
+        "kind": "review_outreach",
+        "project_id": "P1"
+      },
+      "proposed_option_id": "N-LOW-P1:review_outreach",
+      "verification": {
+        "status": "manual_review",
+        "checks": [
+          "Действие относится к выявленному сигналу.",
+          "Эффект количественно не установлен; требуются решение и проверка руководителя."
+        ]
+      },
+      "fallback": false,
+      "action_origin": "verified_rule",
+      "rationale": "Выбор первого варианта в порядке заранее заданного правила."
+    },
+    {
+      "id": "S-NEAR-T2",
+      "agent": "schedule",
+      "priority": "medium",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "task_id": "T2",
+        "due": "2026-03-18",
+        "as_of": "2026-03-16",
+        "status": "todo",
+        "days_to_due": 2
+      },
+      "title": "Близкий срок: Запустить рассылку участникам (2 дн.)",
+      "action": "Запросить у R2 подтверждение готовности задачи T2 «Запустить рассылку участникам» к сроку 2026-03-18.",
+      "selected_option": {
+        "option_id": "S-NEAR-T2:confirm_readiness",
+        "kind": "confirm_readiness",
+        "task_id": "T2"
+      },
+      "proposed_option_id": "S-NEAR-T2:confirm_readiness",
+      "verification": {
+        "status": "manual_review",
+        "checks": [
+          "Действие относится к выявленному сигналу.",
+          "Эффект количественно не установлен; требуются решение и проверка руководителя."
+        ]
+      },
+      "fallback": false,
+      "action_origin": "verified_rule",
+      "rationale": "Выбор первого варианта в порядке заранее заданного правила."
+    },
+    {
+      "id": "S-NEAR-T4",
+      "agent": "schedule",
+      "priority": "medium",
+      "project_ids": [
+        "P2"
+      ],
+      "evidence": {
+        "project_id": "P2",
+        "task_id": "T4",
+        "due": "2026-03-19",
+        "as_of": "2026-03-16",
+        "status": "in_progress",
+        "days_to_due": 3
+      },
+      "title": "Близкий срок: Согласовать аудитории (3 дн.)",
+      "action": "Запросить у R1 подтверждение готовности задачи T4 «Согласовать аудитории» к сроку 2026-03-19.",
+      "selected_option": {
+        "option_id": "S-NEAR-T4:confirm_readiness",
+        "kind": "confirm_readiness",
+        "task_id": "T4"
+      },
+      "proposed_option_id": "S-NEAR-T4:confirm_readiness",
+      "verification": {
+        "status": "manual_review",
+        "checks": [
+          "Действие относится к выявленному сигналу.",
+          "Эффект количественно не установлен; требуются решение и проверка руководителя."
+        ]
+      },
+      "fallback": false,
+      "action_origin": "verified_rule",
+      "rationale": "Выбор первого варианта в порядке заранее заданного правила."
+    }
+  ],
+  "trace": [
+    {
+      "step": "Координатор",
+      "detail": "Входные данные проверены; дата среза зафиксирована."
+    },
+    {
+      "step": "Агент контроля сроков",
+      "detail": "Сигналов: 3; выбор по правилам",
+      "ms": 0.0
+    },
+    {
+      "step": "Агент управления ресурсами",
+      "detail": "Сигналов: 1; выбор по правилам",
+      "ms": 0.0
+    },
+    {
+      "step": "Агент набора участников",
+      "detail": "Сигналов: 1; выбор по правилам",
+      "ms": 0.0
+    },
+    {
+      "step": "Проверка портфельных ограничений",
+      "detail": "Проверены разрешённые варианты, объём делегирования и суммарная нагрузка; действия не выполнялись.",
+      "ms": 0.03
+    },
+    {
+      "step": "Агент-рецензент",
+      "detail": "Не вызывался: режим без LLM, отсутствуют сигналы либо рецензия перенесена на этап после согласования."
+    },
+    {
+      "step": "Координатор",
+      "detail": "Составлены сводка и гипотетический сценарий нагрузки; подтверждение руководителем обязательно."
+    }
+  ],
+  "verification_summary": {
+    "capacity_verified": 1,
+    "manual_review": 4,
+    "rejected": 0,
+    "model_review_flags": 0,
+    "excess_before": 6,
+    "excess_after": 0
+  },
+  "forecast_loads": [
+    {
+      "resource_id": "R1",
+      "before_hours": 26,
+      "after_hours": 20,
+      "capacity": 20,
+      "excess_before": 6,
+      "excess_after": 0
+    },
+    {
+      "resource_id": "R2",
+      "before_hours": 23,
+      "after_hours": 23,
+      "capacity": 24,
+      "excess_before": 0,
+      "excess_after": 0
+    },
+    {
+      "resource_id": "R3",
+      "before_hours": 15,
+      "after_hours": 15,
+      "capacity": 16,
+      "excess_before": 0,
+      "excess_after": 0
+    },
+    {
+      "resource_id": "R4",
+      "before_hours": 0,
+      "after_hours": 6,
+      "capacity": 8,
+      "excess_before": 0,
+      "excess_after": 0
+    }
+  ],
+  "llm_calls": 0,
+  "model_protocol": {
+    "invalid_responses": 0,
+    "fallbacks": 0,
+    "events": []
+  },
+  "elapsed_ms": 0.69
+}

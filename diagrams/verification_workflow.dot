@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,ranksep=.38,nodesep=.3,fontname="DejaVu Sans",fontsize=18,label="Проверка допустимости предложенного действия",labelloc=t];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#547381",fillcolor="#E9F1F4",margin=".15,.09"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#526D7C",arrowsize=.7];
+ start [label="Сигнал + выбранный ID действия\nЕдиный реестр плановых часов",fillcolor="#CFE9ED",color="#2E8190"];
+ check [label="ID в разрешённом\nнаборе?",shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B2934A"];
+ transfer [label="Делегирование\nтрудозатрат?",shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B2934A"];
+ verify [label="Проверить: разрешение, лимит часов,\nостаток задачи, доступность получателя,\nсохранение проекта и объёма работ"];
+ ok [label="Все ресурсные\nусловия соблюдены?",shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B2934A"];
+ rejected [label="Отклонить выбор\nПоказать ручное действие\nРеестр не изменять",fillcolor="#FCE8E8",color="#B96A6A"];
+ manual [label="Решение руководителя\nЧисленный эффект неизвестен",fillcolor="#FFF4D8",color="#B2934A"];
+ simulate [label="Записать гипотетический эффект\nОбновить общий реестр часов",fillcolor="#E1F2E8",color="#47866D"];
+ report [label="Протокол проверки и прогноз нагрузки\nРеальные назначения не меняются",shape=oval,fillcolor="#E1F2E8",color="#47866D"];
+ start->check;check->transfer[label="да"];check->rejected[label="нет"];
+ transfer->verify[label="да"];transfer->manual[label="нет"];verify->ok;ok->simulate[label="да"];ok->rejected[label="нет"];
+ rejected->report;manual->report;simulate->report;
+}

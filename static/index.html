@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0271ff">
+  <title>Портфель образовательных проектов · МАИ</title>
+  <link rel="icon" href="/mai-logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Основная навигация">
+    <div class="brand">
+      <div class="brand-mark"><img src="/mai-logo.png" alt="Логотип МАИ"></div>
+      <div><strong>МАИ</strong><span>Образовательные проекты</span></div>
+    </div>
+    <nav id="nav" class="nav">
+      <span class="nav-caption">Портфель</span>
+      <button data-page="overview" class="nav-item active" aria-current="page"><span class="nav-icon" data-icon="dashboard"></span>Обзор портфеля</button>
+      <button data-page="projects" class="nav-item"><span class="nav-icon" data-icon="folder"></span>Проекты и задачи</button>
+      <button data-page="team" class="nav-item"><span class="nav-icon" data-icon="users"></span>Загрузка команды</button>
+      <button data-page="risks" class="nav-item"><span class="nav-icon" data-icon="alert"></span>Риски и рекомендации<span id="risk-count" class="nav-count" hidden></span></button>
+      <button data-page="agents" class="nav-item"><span class="nav-icon" data-icon="network"></span>Работа агентов</button>
+      <span class="nav-caption">Управление</span>
+      <button data-page="data" class="nav-item"><span class="nav-icon" data-icon="database"></span>Данные портфеля</button>
+      <button data-page="reports" class="nav-item"><span class="nav-icon" data-icon="file"></span>Отчёт</button>
+      <button data-page="research" class="nav-item research-only" hidden><span class="nav-icon" data-icon="flask"></span>Настройки эксперимента</button>
+    </nav>
+    <div class="side-bottom"><span class="local-dot"></span><div><strong>Локальный прототип</strong><small>Версия 0.5.1</small></div></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="top-title"><span class="top-marker"></span><span id="breadcrumb">Обзор портфеля</span></div>
+      <div class="view-switch" role="group" aria-label="Режим интерфейса">
+        <button id="work-view" class="selected" aria-pressed="true">Рабочий режим</button>
+        <button id="research-view" aria-pressed="false">Исследовательский режим</button>
+      </div>
+    </header>
+    <main>
+      <section class="page" id="page-overview">
+        <div class="page-heading"><div><h1>Портфель проектов</h1><p id="snapshot">Загрузка данных…</p></div><button class="button secondary" data-go="data"><span data-icon="upload"></span>Импорт данных</button></div>
+        <div class="hero">
+          <div class="hero-content">
+            <h2>Анализ портфеля</h2>
+            <p>Проверьте сроки, загрузку команды и регистрацию участников. Изучите рекомендации перед принятием решения.</p>
+            <div class="hero-controls">
+              <div class="select-group"><label for="work-mode">Способ анализа</label><select id="work-mode"><option value="coordinated">Анализ по правилам</option><option value="coordinated_qlora">Анализ с ИИ</option></select><button id="research-mode-link" class="hero-link" data-go="research" hidden>Изменить параметры эксперимента</button><span id="research-mode-current" hidden></span></div>
+              <button id="analyze" class="button white" disabled><span data-icon="play" aria-hidden="true"></span><span id="analyze-label">Запустить анализ</span></button>
+            </div>
+            <p id="last-analysis" class="last-analysis" hidden></p>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><i class="hero-node n1"></i><i class="hero-node n2"></i><i class="hero-node n3"></i></div>
+        </div>
+        <div id="kpis" class="kpis"></div>
+        <div class="section-grid">
+          <section class="panel"><div class="panel-head"><h2>Состояние проектов</h2><button class="link-button" data-go="projects">Все проекты <span aria-hidden="true">→</span></button></div><div id="overview-projects"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Загрузка команды</h2><button class="link-button" data-go="team">Подробнее <span aria-hidden="true">→</span></button></div><p class="subheading">Оставшийся объём работ на неделю</p><div id="overview-loads"></div></section>
+        </div>
+        <section class="panel"><div class="panel-head"><h2>Что требует внимания</h2><button class="link-button" data-go="risks">Все рекомендации <span aria-hidden="true">→</span></button></div><div id="overview-risks"></div></section>
+      </section>
+
+      <section class="page" id="page-projects" hidden>
+        <div class="page-heading"><div><h1>Проекты и задачи</h1><p>Состояние проектов по загруженным данным.</p></div><button class="button secondary" data-go="data">Изменить данные</button></div>
+        <section class="panel"><div class="panel-head"><h2>Проекты</h2></div><div id="project-list"></div></section>
+        <section class="panel"><div class="panel-head wrap"><h2>Задачи</h2><div class="filters"><label>Проект<select id="project-filter"><option value="">Все проекты</option></select></label><label>Статус<select id="task-filter"><option value="">Все статусы</option><option value="todo">Не начата</option><option value="in_progress">В работе</option><option value="done">Выполнена</option></select></label></div></div><div id="task-table"></div></section>
+      </section>
+
+      <section class="page" id="page-team" hidden>
+        <div class="page-heading"><div><h1>Загрузка команды</h1><p>Оставшийся объём работ и доступное время сотрудников.</p></div></div>
+        <section class="panel"><div id="team-kpis" class="kpis compact"></div><div id="team-loads" class="team-grid"></div></section>
+        <section class="panel"><div class="panel-head"><h2>Загрузка при выполнении рекомендаций</h2></div><p class="subheading">Оценка загрузки при перераспределении работы. Задачи, сроки и исполнители не изменены.</p><div id="forecast-kpis" class="kpis compact"></div><div id="forecast-table"></div></section>
+      </section>
+
+      <section class="page" id="page-risks" hidden>
+        <div class="page-heading"><div><h1>Риски и рекомендации</h1><p>Проверьте выявленные отклонения и выберите подходящие действия.</p></div><button class="button secondary" data-go="overview">К анализу портфеля</button></div>
+        <section class="panel"><div class="panel-head wrap"><h2>Выявленные отклонения</h2><div class="filters"><label>Приоритет<select id="priority-filter"><option value="">Все</option><option value="high">Высокий</option><option value="medium">Средний</option></select></label><label>Направление<select id="agent-filter"><option value="">Все</option><option value="schedule">Сроки</option><option value="resources">Загрузка команды</option><option value="registration">Регистрация</option></select></label></div></div><div id="issues"></div></section>
+      </section>
+
+      <section class="page" id="page-agents" hidden>
+        <div class="page-heading"><div><h1>Работа агентов</h1><p>Как агенты проверяют и согласуют рекомендации.</p></div></div>
+        <section class="panel"><div class="panel-head"><h2>Схема взаимодействия</h2></div>
+          <div class="agent-diagram">
+            <div class="agent-node coordinator"><span data-icon="network"></span><strong>Координатор</strong><small>Проверка данных и организация анализа</small></div>
+            <div class="diagram-arrow" aria-hidden="true">↓</div>
+            <div class="agent-row"><div class="agent-node"><span data-icon="calendar"></span><strong>Агент контроля сроков</strong><small>Сроки задач</small></div><div class="agent-node"><span data-icon="users"></span><strong>Агент управления ресурсами</strong><small>Загрузка и распределение задач</small></div><div class="agent-node"><span data-icon="userplus"></span><strong>Агент набора участников</strong><small>Регистрация участников</small></div></div>
+            <div class="diagram-arrow" aria-hidden="true">↓</div>
+            <div class="agent-node verifier"><span data-icon="shield"></span><strong>Проверка рекомендаций</strong><small>Сроки и доступное рабочее время</small></div>
+            <div class="diagram-arrow" aria-hidden="true">↓</div>
+            <div class="agent-dialogue"><div class="agent-node"><strong>Агент контроля сроков</strong></div><span class="dialog-arrow" aria-hidden="true">⇄</span><div class="agent-node"><strong>Агент управления ресурсами</strong></div></div><p class="diagram-caption">В режимах согласования координатор проверяет до двух вариантов для каждого конфликта.</p>
+            <div class="diagram-arrow" aria-hidden="true">↓</div>
+            <div class="agent-node"><span data-icon="check"></span><strong>Агент-рецензент</strong><small>В режимах с рецензированием</small></div>
+            <div class="diagram-arrow" aria-hidden="true">↓</div>
+            <div class="agent-node human"><strong>Руководитель портфеля</strong><small>Принимает решение</small></div>
+          </div>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Результаты согласования</h2></div><div id="negotiation-kpis" class="kpis compact"></div><div id="negotiation-cases"></div><div id="messages-area" class="research-only" hidden><h3>Протокол обмена сообщениями</h3><div id="messages"></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Журнал работы системы</h2></div><div id="trace"></div></section>
+      </section>
+
+      <section class="page" id="page-data" hidden>
+        <div class="page-heading"><div><h1>Данные портфеля</h1><p>Загрузите файл или выберите демонстрационный сценарий.</p></div></div>
+        <section class="panel">
+          <div class="panel-head"><h2>Загруженные данные</h2></div><div id="data-summary" class="kpis compact"></div>
+          <div class="import-row"><label class="file-control button primary"><span data-icon="upload"></span>Загрузить файл<input type="file" id="file" accept=".json,application/json"></label><span id="data-source" class="muted"></span><button class="button secondary" id="download-input" disabled>Скачать входные данные</button></div>
+          <p class="subheading">Формат файла — JSON, размер — до 1 МБ. Портфель обрабатывается локально.</p>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Демонстрационные сценарии</h2></div><div id="sample-list" class="sample-list"></div></section>
+        <section class="panel research-only" hidden><div class="panel-head"><h2>Редактор исходных данных (JSON)</h2></div><label class="sr-only" for="input">Данные портфеля в JSON</label><textarea id="input" rows="16" spellcheck="false"></textarea><div class="import-row"><button class="button primary" id="apply-json">Проверить и применить</button><button class="button secondary" id="reset-json">Отменить изменения</button></div><p class="subheading">Примените изменения, чтобы обновить данные. Результаты предыдущего анализа будут сброшены.</p></section>
+      </section>
+
+      <section class="page" id="page-reports" hidden>
+        <div class="page-heading"><div><h1>Отчёт по портфелю</h1><p>Результаты последнего завершённого анализа.</p></div></div>
+        <section class="panel"><div class="panel-head"><h2>Результаты анализа</h2><button class="button primary" id="download" disabled><span data-icon="download"></span>Скачать отчёт (JSON)</button></div><div id="report-summary"></div></section>
+        <section class="panel research-only" hidden><div class="panel-head"><h2>Параметры и время выполнения</h2></div><div id="report-metrics"></div><div id="generation-table"></div></section>
+      </section>
+
+      <section class="page research-only" id="page-research" hidden>
+        <div class="page-heading"><div><h1>Настройки эксперимента</h1><p>Выберите режим анализа и модель.</p></div></div>
+        <section class="panel"><div class="panel-head"><h2>Параметры анализа</h2></div>
+          <div class="form-grid"><label for="mode">Режим анализа<select id="mode">
+            <option value="coordinated">0.3 · Согласование по правилам</option><option value="coordinated_hf">0.4 · Базовая модель (Transformers)</option><option value="coordinated_qlora">0.4 · Дообученная модель (QLoRA)</option><option value="coordinated_ollama">0.3 · Согласование с моделью (Ollama)</option><option value="verified">0.2.1 · Правила и проверка</option><option value="ollama">0.2.1 · Модель и проверка</option><option value="demo">0.1 · Базовые правила</option><option value="legacy_ollama">0.1 · Базовая модель (Ollama)</option>
+          </select></label><label id="model-group" hidden>Модель Ollama<input id="model" value="qwen2.5:3b"></label></div>
+          <p id="mode-note" class="subheading"></p>
+          <div class="import-row"><button class="button primary" id="research-analyze" disabled><span data-icon="play" aria-hidden="true"></span><span id="research-analyze-label">Запустить эксперимент</span></button><button class="button secondary" data-go="data">Редактор данных</button></div>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Последний результат эксперимента</h2></div><div id="research-metrics"></div><button class="link-button" data-go="reports">Подробный отчёт →</button></section>
+      </section>
+      <footer>Исследовательский прототип, не официальный сервис МАИ. Решения принимает руководитель.</footer>
+    </main>
+    <div id="status" role="status" aria-live="polite" class="status" hidden></div>
+  </div>
+</body>
+</html>

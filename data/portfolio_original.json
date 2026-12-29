@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-03-16",
+  "resources": [
+    {"id": "R1", "name": "Координатор площадок", "week_capacity_hours": 20},
+    {"id": "R2", "name": "Менеджер коммуникаций", "week_capacity_hours": 24},
+    {"id": "R3", "name": "Методист", "week_capacity_hours": 16}
+  ],
+  "projects": [
+    {"id": "P1", "name": "Студенческий хакатон", "event_date": "2026-03-28", "registration_target": 120, "registered": 65,
+      "tasks": [
+        {"id": "T1", "name": "Подтвердить площадку", "due": "2026-03-13", "status": "in_progress", "resource_id": "R1", "week_hours": 12},
+        {"id": "T2", "name": "Запустить рассылку участникам", "due": "2026-03-18", "status": "todo", "resource_id": "R2", "week_hours": 10},
+        {"id": "T3", "name": "Подготовить критерии оценки", "due": "2026-03-20", "status": "in_progress", "resource_id": "R3", "week_hours": 6}
+      ]},
+    {"id": "P2", "name": "Межвузовский кейс-чемпионат", "event_date": "2026-04-04", "registration_target": 80, "registered": 48,
+      "tasks": [
+        {"id": "T4", "name": "Согласовать аудитории", "due": "2026-03-19", "status": "in_progress", "resource_id": "R1", "week_hours": 14},
+        {"id": "T5", "name": "Согласовать условия с партнёром", "due": "2026-03-20", "status": "in_progress", "resource_id": "R2", "week_hours": 8},
+        {"id": "T6", "name": "Подготовить положение", "due": "2026-03-12", "status": "done", "resource_id": "R3", "week_hours": 0}
+      ]},
+    {"id": "P3", "name": "Интенсив проектного обучения", "event_date": "2026-04-11", "registration_target": 40, "registered": 32,
+      "tasks": [
+        {"id": "T7", "name": "Подготовить программу", "due": "2026-03-23", "status": "in_progress", "resource_id": "R3", "week_hours": 9},
+        {"id": "T8", "name": "Опубликовать анонс", "due": "2026-03-24", "status": "todo", "resource_id": "R2", "week_hours": 5}
+      ]}
+  ]
+}

@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.3,ranksep=.42,fontname="DejaVu Sans",label="Пример двух раундов согласования",labelloc=t,fontsize=22];
+  node [shape=box,style="rounded,filled",fillcolor="#F1F6F8",color="#7395A5",fontname="DejaVu Sans",fontsize=13,margin=".23,.14"];
+  edge [color="#537582",fontname="DejaVu Sans",fontsize=11,arrowsize=.75];
+  start [label="Ресурс R1: 26 / 20 ч\nЗадача T4: срок 19.03.2026",fillcolor="#D9EDF0"];
+  p1 [label="1. Агент ресурсов → агент сроков\nPROPOSE: R1 → R4, 6 ч"];
+  f1 [label="2. Агент сроков → агент ресурсов\nFEEDBACK: готовность 22.03\nКалендарная блокировка",fillcolor="#FDE7E9",color="#B76B72"];
+  r1 [label="3. Агент ресурсов → координатор\nRESPONSE: рассмотреть другой вариант"];
+  d1 [label="4. Координатор → агент ресурсов\nDECISION: revise"];
+  p2 [label="5. Агент ресурсов → агент сроков\nPROPOSE: R1 → R5, 6 ч"];
+  f2 [label="6. Агент сроков → агент ресурсов\nFEEDBACK: готовность 18.03\nКалендарная проверка пройдена",fillcolor="#E1F4EB",color="#619981"];
+  r2 [label="7. Агент ресурсов → координатор\nRESPONSE: поддержка (правила)"];
+  d2 [label="8. Координатор → агент ресурсов\nDECISION: accept\nДата готовности и лимиты допустимы",fillcolor="#E1F4EB",color="#619981"];
+  end [label="Гипотетический сценарий\nR1: 26 → 20 ч; R5: 0 → 6 ч\nПодтверждение руководителем обязательно",fillcolor="#D9EDF0"];
+  manual [label="Нет прошедшего проверки варианта\nРучное решение; часы не изменены",fillcolor="#FFF1DA"];
+  start -> p1 -> f1 -> r1 -> d1 -> p2 -> f2 -> r2 -> d2 -> end;
+  d1 -> manual [label="если нет следующего"];
+  r2 -> manual [label="если проверка не пройдена"];
+}

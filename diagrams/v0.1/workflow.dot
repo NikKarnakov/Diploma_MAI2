@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.25,ranksep=.42,nodesep=.32,fontname="DejaVu Sans",fontsize=18,label="Последовательность обработки проектного контекста",labelloc=t];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#547381",fillcolor="#E9F1F4",margin=".14,.10"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#526D7C",arrowsize=.7];
+ start [label="Ввод JSON-портфеля",shape=oval,fillcolor="#E1F2E8",color="#47866D"];
+ valid [label="Координатор: валидация\nидентификаторов, дат и ресурсов",fillcolor="#CFE9ED",color="#2E8190"];
+ ok [label="Данные корректны?",shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B2934A"];
+ error [label="Сообщение об ошибке\nПользователь исправляет данные",fillcolor="#FCE8E8",color="#B96A6A"];
+ tools [label="Детерминированный анализ\nсроков, недельных часов, набора"];
+ roles [label="Специалисты получают\nсвои сигналы и фактические данные"];
+ mode [label="Режим LLM?",shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B2934A"];
+ demo [label="Шаблонные рекомендации\nДеморежим"];
+ llm [label="Отдельные вызовы локальной LLM\nПо одному на роль с сигналами",fillcolor="#F2E8FA",color="#916EB1"];
+ verify [label="Проверка структуры и ID\nСодержательная проверка — человеком"];
+ reject [label="Остановить анализ\nПоказать ошибку LLM",fillcolor="#FCE8E8",color="#B96A6A"];
+ merge [label="Координатор: объединение\nСортировка по приоритету,\nжурнал и сводка",fillcolor="#CFE9ED",color="#2E8190"];
+ finish [label="Отчёт руководителю\nРешение не автоматизируется",shape=oval,fillcolor="#E1F2E8",color="#47866D"];
+ start->valid->ok; ok->error [label="нет"]; ok->tools [label="да"]; tools->roles->mode;
+ mode->demo [label="нет"]; mode->llm [label="да"]; llm->verify; verify->reject [label="ошибка"]; verify->merge [label="структура OK"]; demo->merge; merge->finish;
+ {rank=same; error; tools} {rank=same;demo;llm} {rank=same;reject;merge}
+}

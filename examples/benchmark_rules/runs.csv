@@ -1,0 +1,7 @@
+﻿mode,run,model,signals,calls,elapsed_ms,capacity_verified,manual_review,rejected,model_review_flags,excess_before,excess_after,invalid_responses,protocol_fallbacks,error
+demo,1,,5,0,0.19,,,,,,,,,
+demo,2,,5,0,0.09,,,,,,,,,
+demo,3,,5,0,0.05,,,,,,,,,
+verified,1,,5,0,0.47,1,4,0,0,6,0,0,0,
+verified,2,,5,0,0.17,1,4,0,0,6,0,0,0,
+verified,3,,5,0,0.25,1,4,0,0,6,0,0,0,

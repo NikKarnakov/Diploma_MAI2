@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.35,ranksep=.6,fontname="DejaVu Sans",fontsize=18,label="Пример межпроектного ресурсного конфликта",labelloc=t];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#547381",fillcolor="#E9F1F4",margin=".18,.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#526D7C",arrowsize=.8];
+ p1 [label="P1 · Хакатон\nПодтвердить площадку\n12 ч"];
+ p2 [label="P2 · Кейс-чемпионат\nСогласовать аудитории\n14 ч"];
+ resource [label="R1 · Координатор площадок\nДоступно 20 ч / 7 дней\nТребуется 26 ч",fillcolor="#FFF4D8",color="#B2934A"];
+ issue [label="Сигнал R-OVER-R1\nПерегрузка 6 ч\nВысокий приоритет",fillcolor="#FCE8E8",color="#B96A6A"];
+ decision [label="Руководитель портфеля\nСогласовать перераспределение",fillcolor="#E1F2E8",color="#47866D"];
+ {rank=same;p1;p2} p1->resource[label="12 ч"];p2->resource[label="14 ч"];resource->issue[label="26 − 20"];issue->decision;
+}

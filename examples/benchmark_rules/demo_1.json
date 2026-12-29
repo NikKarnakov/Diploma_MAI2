@@ -1,0 +1,256 @@
+{
+  "as_of": "2026-03-16",
+  "mode": "demo",
+  "model": null,
+  "summary": {
+    "projects": 3,
+    "tasks": 8,
+    "signals": 5,
+    "high": 2,
+    "cross_project": 1
+  },
+  "projects": [
+    {
+      "id": "P1",
+      "name": "Студенческий хакатон",
+      "event_date": "2026-03-28",
+      "tasks": 3,
+      "done": 0,
+      "registered": 65,
+      "target": 120,
+      "signal_count": 4,
+      "status": "high"
+    },
+    {
+      "id": "P2",
+      "name": "Межвузовский кейс-чемпионат",
+      "event_date": "2026-04-04",
+      "tasks": 3,
+      "done": 1,
+      "registered": 48,
+      "target": 80,
+      "signal_count": 2,
+      "status": "high"
+    },
+    {
+      "id": "P3",
+      "name": "Интенсив проектного обучения",
+      "event_date": "2026-04-11",
+      "tasks": 2,
+      "done": 0,
+      "registered": 32,
+      "target": 40,
+      "signal_count": 0,
+      "status": "clear"
+    }
+  ],
+  "loads": [
+    {
+      "resource_id": "R1",
+      "name": "Координатор площадок",
+      "hours": 26,
+      "capacity": 20,
+      "excess_hours": 6,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T1",
+          "hours": 12
+        },
+        {
+          "project_id": "P2",
+          "task_id": "T4",
+          "hours": 14
+        }
+      ]
+    },
+    {
+      "resource_id": "R2",
+      "name": "Менеджер коммуникаций",
+      "hours": 23,
+      "capacity": 24,
+      "excess_hours": 0,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T2",
+          "hours": 10
+        },
+        {
+          "project_id": "P2",
+          "task_id": "T5",
+          "hours": 8
+        },
+        {
+          "project_id": "P3",
+          "task_id": "T8",
+          "hours": 5
+        }
+      ]
+    },
+    {
+      "resource_id": "R3",
+      "name": "Методист",
+      "hours": 15,
+      "capacity": 16,
+      "excess_hours": 0,
+      "tasks": [
+        {
+          "project_id": "P1",
+          "task_id": "T3",
+          "hours": 6
+        },
+        {
+          "project_id": "P3",
+          "task_id": "T7",
+          "hours": 9
+        }
+      ]
+    },
+    {
+      "resource_id": "R4",
+      "name": "Резервный координатор площадок",
+      "hours": 0,
+      "capacity": 8,
+      "excess_hours": 0,
+      "tasks": []
+    }
+  ],
+  "issues": [
+    {
+      "id": "R-OVER-R1",
+      "agent": "resources",
+      "priority": "high",
+      "project_ids": [
+        "P1",
+        "P2"
+      ],
+      "evidence": {
+        "resource_id": "R1",
+        "name": "Координатор площадок",
+        "hours": 26,
+        "capacity": 20,
+        "excess_hours": 6,
+        "tasks": [
+          {
+            "project_id": "P1",
+            "task_id": "T1",
+            "hours": 12
+          },
+          {
+            "project_id": "P2",
+            "task_id": "T4",
+            "hours": 14
+          }
+        ]
+      },
+      "title": "Перегрузка: Координатор площадок (+6 ч)",
+      "action": "Согласовать перенос или перераспределение части трудозатрат между проектами.",
+      "action_origin": "rule"
+    },
+    {
+      "id": "S-OVER-T1",
+      "agent": "schedule",
+      "priority": "high",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "task_id": "T1",
+        "due": "2026-03-13",
+        "as_of": "2026-03-16",
+        "status": "in_progress",
+        "days_to_due": -3
+      },
+      "title": "Просрочка: Подтвердить площадку (3 дн.)",
+      "action": "Уточнить причину задержки, ответственного и согласовать новый план выполнения.",
+      "action_origin": "rule"
+    },
+    {
+      "id": "N-LOW-P1",
+      "agent": "registration",
+      "priority": "medium",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "registered": 65,
+        "target": 120,
+        "share_percent": 54.17,
+        "days_to_event": 12,
+        "threshold_percent": 70
+      },
+      "title": "Недобор участников: Студенческий хакатон (54% цели)",
+      "action": "Проверить динамику регистраций и согласовать дополнительные каналы информирования.",
+      "action_origin": "rule"
+    },
+    {
+      "id": "S-NEAR-T2",
+      "agent": "schedule",
+      "priority": "medium",
+      "project_ids": [
+        "P1"
+      ],
+      "evidence": {
+        "project_id": "P1",
+        "task_id": "T2",
+        "due": "2026-03-18",
+        "as_of": "2026-03-16",
+        "status": "todo",
+        "days_to_due": 2
+      },
+      "title": "Близкий срок: Запустить рассылку участникам (2 дн.)",
+      "action": "Проверить готовность задачи и подтвердить срок с исполнителем.",
+      "action_origin": "rule"
+    },
+    {
+      "id": "S-NEAR-T4",
+      "agent": "schedule",
+      "priority": "medium",
+      "project_ids": [
+        "P2"
+      ],
+      "evidence": {
+        "project_id": "P2",
+        "task_id": "T4",
+        "due": "2026-03-19",
+        "as_of": "2026-03-16",
+        "status": "in_progress",
+        "days_to_due": 3
+      },
+      "title": "Близкий срок: Согласовать аудитории (3 дн.)",
+      "action": "Проверить готовность задачи и подтвердить срок с исполнителем.",
+      "action_origin": "rule"
+    }
+  ],
+  "trace": [
+    {
+      "step": "Координатор",
+      "detail": "Входные данные проверены; дата среза зафиксирована."
+    },
+    {
+      "step": "Агент контроля сроков",
+      "detail": "Сигналов: 3; детерминированный инструмент",
+      "ms": 0.01
+    },
+    {
+      "step": "Агент управления ресурсами",
+      "detail": "Сигналов: 1; детерминированный инструмент",
+      "ms": 0.02
+    },
+    {
+      "step": "Агент набора участников",
+      "detail": "Сигналов: 1; детерминированный инструмент",
+      "ms": 0.0
+    },
+    {
+      "step": "Координатор",
+      "detail": "Сигналы объединены, отсортированы по приоритету; решения оставлены руководителю."
+    }
+  ],
+  "llm_calls": 0,
+  "elapsed_ms": 0.19,
+  "version": "0.2.1"
+}

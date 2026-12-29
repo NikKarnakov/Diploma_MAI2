@@ -1,0 +1,24 @@
+{
+  "verified": {
+    "successful_runs": 3,
+    "failed_runs": 0,
+    "median_elapsed_ms": 0.31,
+    "median_calls": 0,
+    "median_excess_after": 0,
+    "median_selected_calendar_violations": 1,
+    "median_selected_calendar_unknown": 0,
+    "median_rounds": null,
+    "median_messages": null
+  },
+  "coordinated": {
+    "successful_runs": 3,
+    "failed_runs": 0,
+    "median_elapsed_ms": 1.27,
+    "median_calls": 0,
+    "median_excess_after": 0,
+    "median_selected_calendar_violations": 0,
+    "median_selected_calendar_unknown": 0,
+    "median_rounds": 2,
+    "median_messages": 9
+  }
+}

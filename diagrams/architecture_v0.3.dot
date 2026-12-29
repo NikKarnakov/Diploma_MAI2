@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.38, ranksep=.48, fontname="DejaVu Sans", label="Архитектура MVP 0.3", labelloc=t, fontsize=22];
+  node [shape=box, style="rounded,filled", fillcolor="#F1F6F8", color="#7395A5", fontname="DejaVu Sans", fontsize=12, margin=".18,.11"];
+  edge [fontname="DejaVu Sans", color="#537582", fontsize=10, arrowsize=.75];
+  user [label="Руководитель портфеля\nВеб-интерфейс / JSON",fillcolor="#D9EDF0"];
+  api [label="Локальный HTTP-сервер\napp.py"];
+  input [label="Входные данные\nПроекты · задачи · ресурсы\nДаты готовности"];
+  coord [label="Координатор\nagents.py",fillcolor="#D9EDF0"];
+  {rank=same; api input}
+  user -> api -> coord; input -> coord;
+  subgraph cluster_independent { label="Первоначальный анализ (0.2.1)"; color="#A1B5BE"; fontname="DejaVu Sans"; style=rounded;
+    detect [label="Детерминированные детекторы\nportfolio.py"];
+    {rank=same; sched [label="Агент сроков"]; res [label="Агент ресурсов"]; reg [label="Агент набора"];}
+    choices [label="Выбор допустимых действий\nindependent_agents.py"];
+    detect -> {sched res reg}; {sched res reg} -> choices;
+  }
+  subgraph cluster_neg { label="Контур согласования (0.3)"; color="#6B9DAC"; fontname="DejaVu Sans"; style=rounded;
+    exchange [label="Ресурсная роль ↔ Календарная роль\nПредложения и замечания · до 2 раундов\nnegotiation.py"];
+    check [label="Формальные ограничения\nplanning.py: часы и разрешения\nnegotiation.py: календарная готовность"];
+    arb [label="Координатор\nДопустить / повторить / эскалировать",fillcolor="#D9EDF0"];
+    exchange -> check -> arb;
+  }
+  llm [label="Одна локальная LLM\nOllama / qwen2.5:3b\nОпционально для всех ролей,\nне изменяет формальные проверки", fillcolor="#FFF1DA"];
+  review [label="Финальный LLM-рецензент\n(консультативно, если включён)"];
+  output [label="Гипотетический сценарий\nРекомендации и журнал сообщений",fillcolor="#D9EDF0"];
+  approval [label="Решение руководителя\nАвтоматического применения нет"];
+  coord -> detect;
+  choices -> exchange;
+  {rank=same; exchange llm}
+  llm -> exchange [style=dashed, label="мнения ролей",constraint=false];
+  arb -> review -> output -> approval;
+}

@@ -1,0 +1,18 @@
+digraph UI {
+ graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.60, fontname="DejaVu Sans", label="MVP 0.5: структура интерфейса",labelloc=t,fontsize=20];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#B5CCE8", fillcolor="#F1F6FD", margin="0.14,0.12"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#55769B",arrowsize=0.7];
+ app [label="Портфель образовательных проектов",fillcolor="#0271FF",fontcolor="white",color="#0271FF"];
+ work [label="Рабочий режим\nПравила / интеллектуальный анализ",fillcolor="#DFEEFF"];
+ research [label="Исследовательский режим\n8 прежних расчётных режимов",fillcolor="#DFEEFF"];
+ shared [label="Общий набор данных и результаты анализа\nПереключение интерфейса без изменения алгоритмов"];
+ views [label="Обзор · проекты и задачи · загрузка команды\nРиски и рекомендации · согласование\nДанные портфеля · отчёт"];
+ lab [label="Настройки эксперимента\nРедактор JSON · исходные сообщения\nТехнические метрики и выгрузка"];
+ backend [label="HTTP API\n/api/preview · /api/analyze",fillcolor="#E9F4FF"];
+ same [label="Расчётное ядро MVP 0.4\nКоординатор, агенты, верификация, QLoRA",fillcolor="#E2F3E9",color="#9DC8B1"];
+ app -> work; app -> research;
+ work -> shared; research -> shared;
+ shared -> views; research -> lab;
+ views -> backend; lab -> backend;
+ backend -> same;
+}

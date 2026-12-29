@@ -1,0 +1,41 @@
+test_completion_and_capacity (test_mvp.Tests.test_completion_and_capacity) ... ok
+test_due_today_and_exact_threshold (test_mvp.Tests.test_due_today_and_exact_threshold) ... ok
+test_expected_signals (test_mvp.Tests.test_expected_signals) ... ok
+test_invalid_llm_ids (test_mvp.Tests.test_invalid_llm_ids) ... ok
+test_llm_contract_mock (test_mvp.Tests.test_llm_contract_mock) ... ok
+test_missing_resource (test_mvp.Tests.test_missing_resource) ... ok
+test_no_signals (test_mvp.Tests.test_no_signals) ... ok
+test_resource_conflict (test_mvp.Tests.test_resource_conflict) ... ok
+test_advisory_disagreement_is_not_consensus (test_negotiation.NegotiationTests.test_advisory_disagreement_is_not_consensus) ... ok
+test_feedback_contract_retry_and_fallback (test_negotiation.NegotiationTests.test_feedback_contract_retry_and_fallback) ... ok
+test_invalid_commitment (test_negotiation.NegotiationTests.test_invalid_commitment) ... ok
+test_llm_response_receives_other_role (test_negotiation.NegotiationTests.test_llm_response_receives_other_role) ... ok
+test_missing_date_not_passed (test_negotiation.NegotiationTests.test_missing_date_not_passed) ... ok
+test_no_candidates (test_negotiation.NegotiationTests.test_no_candidates) ... ok
+test_old_baseline_same_input (test_negotiation.NegotiationTests.test_old_baseline_same_input) ... ok
+test_only_late_reserve (test_negotiation.NegotiationTests.test_only_late_reserve) ... ok
+test_only_timely_reserve (test_negotiation.NegotiationTests.test_only_timely_reserve) ... ok
+test_round_limit (test_negotiation.NegotiationTests.test_round_limit) ... ok
+test_two_rounds_and_message_sequence (test_negotiation.NegotiationTests.test_two_rounds_and_message_sequence) ... ok
+test_bool_or_out_of_range_choice_rejected (test_protocol.ProtocolTests.test_bool_or_out_of_range_choice_rejected) ... ok
+test_invalid_choice_fails_closed (test_protocol.ProtocolTests.test_invalid_choice_fails_closed) ... ok
+test_retry_after_incorrect_id (test_protocol.ProtocolTests.test_retry_after_incorrect_id) ... ok
+test_reviewer_bad_output_is_reported (test_protocol.ProtocolTests.test_reviewer_bad_output_is_reported) ... ok
+test_server_bound_id_and_number (test_protocol.ProtocolTests.test_server_bound_id_and_number) ... ok
+test_bad_eligibility (test_verification.VerificationTests.test_bad_eligibility) ... ok
+test_bad_resource_limit (test_verification.VerificationTests.test_bad_resource_limit) ... ok
+test_baseline_available (test_verification.VerificationTests.test_baseline_available) ... ok
+test_limited_capacity_partial_action (test_verification.VerificationTests.test_limited_capacity_partial_action) ... ok
+test_llm_contract_no_template_leak (test_verification.VerificationTests.test_llm_contract_no_template_leak) ... ok
+test_missing_signal_fails (test_verification.VerificationTests.test_missing_signal_fails) ... ok
+test_no_signals_no_model_call (test_verification.VerificationTests.test_no_signals_no_model_call) ... ok
+test_original_no_eligible_target (test_verification.VerificationTests.test_original_no_eligible_target) ... ok
+test_reviewer_is_advisory (test_verification.VerificationTests.test_reviewer_is_advisory) ... ok
+test_shared_target_conflict (test_verification.VerificationTests.test_shared_target_conflict) ... ok
+test_unknown_option_rejected (test_verification.VerificationTests.test_unknown_option_rejected) ... ok
+test_verified_forecast (test_verification.VerificationTests.test_verified_forecast) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.034s
+
+OK

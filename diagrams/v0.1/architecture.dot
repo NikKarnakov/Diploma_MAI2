@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.35, ranksep=.55, fontname="DejaVu Sans", fontsize=18, label="Архитектура MVP поддержки портфеля образовательных проектов", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#547381", fillcolor="#E9F1F4", margin=".16,.10"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#526D7C", arrowsize=.7];
+  pm [label="Руководитель портфеля\nПроверяет и принимает решения", fillcolor="#E1F2E8",color="#47866D"];
+  web [label="Веб-интерфейс\nHTML / CSS / JavaScript"];
+  http [label="Локальный HTTP API\nPython http.server"];
+  input [label="Данные портфеля\nJSON: проекты, задачи, ресурсы",shape=cylinder,fillcolor="#FFF4D8",color="#B2934A"];
+  coord [label="Координатор\nВалидация, управление вызовами,\nобъединение сигналов",fillcolor="#CFE9ED",color="#2E8190"];
+  {rank=same; input; coord;}
+  schedule [label="Агент сроков\nПросрочки и близкие сроки"];
+  resources [label="Агент ресурсов\nМежпроектная загрузка"];
+  reg [label="Агент набора\nСигнал недобора"];
+  {rank=same; schedule;resources;reg;}
+  tools [label="Детерминированные инструменты\nportfolio.py · расчёты и правила", fillcolor="#F5F8FA"];
+  llm [label="Ollama · локальная LLM\nОпциональный режим рекомендаций",fillcolor="#F2E8FA",color="#916EB1"];
+  {rank=same;tools;llm;}
+  output [label="JSON-отчёт\nФакты, приоритеты, рекомендации, журнал",shape=note,fillcolor="#E1F2E8",color="#47866D"];
+  pm -> web [label="ввод / результат",dir=both];
+  web -> http [label="JSON",dir=both];
+  http -> coord [dir=both];
+  input -> coord [label="срез"];
+  coord -> schedule [dir=both]; coord -> resources [dir=both]; coord -> reg [dir=both];
+  schedule -> tools; resources -> tools; reg -> tools;
+  schedule -> llm [style=dashed]; resources -> llm [style=dashed]; reg -> llm [style=dashed];
+  coord -> output [label="формирует",constraint=false]; output -> web [style=dotted,constraint=false];
+}

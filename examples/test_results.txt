@@ -1,0 +1,30 @@
+test_completion_and_capacity (test_mvp.Tests.test_completion_and_capacity) ... ok
+test_due_today_and_exact_threshold (test_mvp.Tests.test_due_today_and_exact_threshold) ... ok
+test_expected_signals (test_mvp.Tests.test_expected_signals) ... ok
+test_invalid_llm_ids (test_mvp.Tests.test_invalid_llm_ids) ... ok
+test_llm_contract_mock (test_mvp.Tests.test_llm_contract_mock) ... ok
+test_missing_resource (test_mvp.Tests.test_missing_resource) ... ok
+test_no_signals (test_mvp.Tests.test_no_signals) ... ok
+test_resource_conflict (test_mvp.Tests.test_resource_conflict) ... ok
+test_bool_or_out_of_range_choice_rejected (test_protocol.ProtocolTests.test_bool_or_out_of_range_choice_rejected) ... ok
+test_invalid_choice_fails_closed (test_protocol.ProtocolTests.test_invalid_choice_fails_closed) ... ok
+test_retry_after_incorrect_id (test_protocol.ProtocolTests.test_retry_after_incorrect_id) ... ok
+test_reviewer_bad_output_is_reported (test_protocol.ProtocolTests.test_reviewer_bad_output_is_reported) ... ok
+test_server_bound_id_and_number (test_protocol.ProtocolTests.test_server_bound_id_and_number) ... ok
+test_bad_eligibility (test_verification.VerificationTests.test_bad_eligibility) ... ok
+test_bad_resource_limit (test_verification.VerificationTests.test_bad_resource_limit) ... ok
+test_baseline_available (test_verification.VerificationTests.test_baseline_available) ... ok
+test_limited_capacity_partial_action (test_verification.VerificationTests.test_limited_capacity_partial_action) ... ok
+test_llm_contract_no_template_leak (test_verification.VerificationTests.test_llm_contract_no_template_leak) ... ok
+test_missing_signal_fails (test_verification.VerificationTests.test_missing_signal_fails) ... ok
+test_no_signals_no_model_call (test_verification.VerificationTests.test_no_signals_no_model_call) ... ok
+test_original_no_eligible_target (test_verification.VerificationTests.test_original_no_eligible_target) ... ok
+test_reviewer_is_advisory (test_verification.VerificationTests.test_reviewer_is_advisory) ... ok
+test_shared_target_conflict (test_verification.VerificationTests.test_shared_target_conflict) ... ok
+test_unknown_option_rejected (test_verification.VerificationTests.test_unknown_option_rejected) ... ok
+test_verified_forecast (test_verification.VerificationTests.test_verified_forecast) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.010s
+
+OK
